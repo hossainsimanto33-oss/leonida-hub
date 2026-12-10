@@ -88,7 +88,7 @@
     <a href="settings.html">Settings</a>
   </nav>
 
-  <div class="container">
+ <div class="container">
     <h2>GTA VI 100% Completion Checklist</h2>
     <p style="color:#b8b8c7; margin-top:6px;">Your progress saves automatically in this browser.</p>
 
@@ -123,4 +123,59 @@
 
     <div class="category">
       <h3>4. Properties & Hobbies</h3>
-      <label class="task"><input type="checkbox" id="
+      <label class="task"><input type="checkbox" id="t10"><span>Purchase 5 Revenue-Generating Businesses</span></label>
+      <label class="task"><input type="checkbox" id="t11"><span>Buy a Safehouse in Vice Beach & Port Gellhorn</span></label>
+      <label class="task"><input type="checkbox" id="t12"><span>Score Gold Medal at the Shooting Range</span></label>
+    </div>
+  </div>
+
+  <footer>
+    <p>Leonida Hub is an unofficial fan utility site. Not affiliated with Rockstar Games.</p>
+  </footer>
+
+  <script>
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateProgress() {
+      let checkedCount = 0;
+      checkboxes.forEach(box => {
+        const parent = box.parentElement;
+        if (box.checked) {
+          checkedCount++;
+          parent.classList.add('done');
+        } else {
+          parent.classList.remove('done');
+        }
+        localStorage.setItem('gta6_' + box.id, box.checked);
+      });
+
+      const total = checkboxes.length;
+      const percent = Math.round((checkedCount / total) * 100);
+      progressText.textContent = `Completion: ${percent}% (${checkedCount} / ${total} Tasks)`;
+      progressFill.style.width = percent + '%';
+    }
+
+    // Load saved progress on page open
+    checkboxes.forEach(box => {
+      const saved = localStorage.getItem('gta6_' + box.id);
+      if (saved === 'true') box.checked = true;
+      box.addEventListener('change', updateProgress);
+    });
+
+    function resetProgress() {
+      if (confirm('Reset your entire checklist progress?')) {
+        checkboxes.forEach(box => {
+          box.checked = false;
+          localStorage.removeItem('gta6_' + box.id);
+        });
+        updateProgress();
+      }
+    }
+
+    updateProgress();
+  </script>
+
+</body>
+</html>
