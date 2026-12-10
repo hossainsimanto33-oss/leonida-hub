@@ -102,13 +102,13 @@
     <h2>Best Weapons & Loadouts Tier List</h2>
     <p style="color:#b8b8c7; margin-top:6px;">Filter by weapon category to compare damage, range, and recommended attachments.</p>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterWeapons('all', this)">All Weapons</button>
-      <button class="filter-btn" onclick="filterWeapons('rifle', this)">Assault Rifles</button>
-      <button class="filter-btn" onclick="filterWeapons('smg', this)">SMGs</button>
-      <button class="filter-btn" onclick="filterWeapons('shotgun', this)">Shotguns</button>
-      <button class="filter-btn" onclick="filterWeapons('pistol', this)">Pistols</button>
-      <button class="filter-btn" onclick="filterWeapons('heavy', this)">Heavy</button>
+    <div class="filter-bar" id="weaponFilters">
+      <button type="button" class="filter-btn active" data-filter="all">All Weapons</button>
+      <button type="button" class="filter-btn" data-filter="rifle">Assault Rifles</button>
+      <button type="button" class="filter-btn" data-filter="smg">SMGs</button>
+      <button type="button" class="filter-btn" data-filter="shotgun">Shotguns</button>
+      <button type="button" class="filter-btn" data-filter="pistol">Pistols</button>
+      <button type="button" class="filter-btn" data-filter="heavy">Heavy</button>
     </div>
 
     <table id="weaponTable">
@@ -205,10 +205,31 @@
   </footer>
 
   <script>
-    function filterWeapons(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    document.addEventListener('DOMContentLoaded', function () {
+      const filterButtons = document.querySelectorAll('#weaponFilters .filter-btn');
+      const weaponRows = document.querySelectorAll('#weaponTable tbody tr');
 
-      const rows = document.querySelectorAll('#weaponTable tbody tr');
-      rows.forEach(row => {
-        if (category === 'all' || row.getAttribute('data-category')
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+          });
+          btn.classList.add('active');
+
+          const selectedCategory = btn.getAttribute('data-filter');
+
+          weaponRows.forEach(function (row) {
+            const rowCategory = row.getAttribute('data-category');
+            if (selectedCategory === 'all' || rowCategory === selectedCategory) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
