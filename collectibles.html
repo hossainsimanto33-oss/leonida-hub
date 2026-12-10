@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonida Collectibles &amp; Landmarks Database — GTA VI | Leonida Hub</title>
+  <meta name="description" content="Searchable Grand Theft Auto VI collectibles and landmarks checklist across Vice City, Vice Beach, Port Gellhorn, and Grassrivers with local progress tracking.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 14px;
+    }
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-btn {
+      background: #13131c;
+      border: 1px solid #28283a;
+      color: #d4d4e2;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: rgba(255, 42, 133, 0.18);
+      border-color: #ff2a85;
+      color: #00f0ff;
+    }
+    .item-search {
+      width: 100%;
+      max-width: 300px;
+      background: #12121a;
+      border: 1px solid #2a2a3a;
+      color: #f1f1f5;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .item-search:focus {
+      outline: none;
+      border-color: #00f0ff;
+    }
+    .tracker-summary {
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #c4c4d4;
+    }
+    .tracker-summary strong {
+      font-family: monospace;
+      color: #00f0ff;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #35354a;
+      color: #b8b8c7;
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-family: monospace;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      border-color: #ff2a85;
+      color: #ff2a85;
+    }
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 14px 18px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .item-row:hover {
+      border-color: #00f0ff;
+      background: #171722;
+    }
+    .item-row.done {
+      opacity: 0.65;
+      border-color: #28383d;
+    }
+    .item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+    }
+    .item-check {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: #00f0ff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .item-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #f1f1f5;
+    }
+    .item-row.done .item-title {
+      text-decoration: line-through;
+      color: #8e8ea0;
+    }
+    .item-desc {
+      font-size: 0.86rem;
+      color: #9e9eb2;
+      margin-top: 3px;
+    }
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .zone-tag {
+      font-family: monospace;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1e1e2d;
+      color: #00f0ff;
+      border: 1px solid #2d2d42;
+      white-space: nowrap;
+    }
+    .type-tag {
+      font-family: monospace;
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff2a85;
+      border: 1px solid rgba(255, 42, 133, 0.35);
+      white-space: nowrap;
+    }
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 26px;
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      color: #8e8ea0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LEONIDA HUB</h1>
+    <p>Grand Theft Auto VI Reference Database &amp; Progress Tracker</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Database</a>
+    <a href="checklist.html">100% Tracker</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="weapons.html">Weapons</a>
+    <a href="radio.html">Radio</a>
+    <a href="collectibles.html">Collectibles</a>
+    <a href="money-guide.html">Payouts</a>
+    <a href="cheats.html">Cheats</a>
+    <a href="settings.html">Presets</a>
+  </nav>
+
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
+      <h2>Leonida Collectibles &amp; Landmarks</h2>
+      <span style="font-family:monospace; font-size:0.82rem; color:#8e8ea0;" id="collectibleCount">8 ENTRIES</span>
+    </div>
+    <p style="color:#9e9eb2; margin-top:4px; font-size:0.92rem;">Filter by type or search by region and landmark name. Checkboxes save automatically in your browser.</p>
+
+    <div class="tracker-summary">
+      <div>Logged Progress: <strong id="loggedCount">0 / 8</strong> (<strong id="loggedPct">0%</strong>)</div>
+      <button type="button" class="reset-btn" id="resetCollectibles">Reset Checks</button>
+    </div>
+
+    <div class="controls-row">
+      <div class="cat-bar" id="catFilters">
+        <button type="button" class="cat-btn active" data-cat="all">All</button>
+        <button type="button" class="cat-btn" data-cat="landmark">Landmarks</button>
+        <button type="button" class="cat-btn" data-cat="stunt">Stunt Jumps</button>
+        <button type="button" class="cat-btn" data-cat="cache">Hidden Caches</button>
+        <button type="button" class="cat-btn" data-cat="easter-egg">Easter Eggs</button>
+      </div>
+      <input type="text" id="itemSearch" class="item-search" placeholder="Search zone, jump, or landmark...">
+    </div>
+
+    <div class="item-list" id="collectibleList">
+
+      <div class="item-row" data-id="col-1" data-cat="landmark">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Ocean Drive Neon Strip">
+          <div>
+            <div class="item-title">Ocean Drive Neon Strip &amp; Art Deco Promenade</div>
+            <div class="item-desc">Coastal strip lined with pastel hotels, palm avenues, and street-level photography/sightseeing spots.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Vice Beach</span>
+          <span class="type-tag">LANDMARK</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-2" data-cat="stunt">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Causeway Bridge Ramp">
+          <div>
+            <div class="item-title">Causeway Drawbridge &amp; Marina Overpass Ramp</div>
+            <div class="item-desc">High-speed approach ramp over water channels; use a sports car or sportbike for clean landing clearance.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Vice City</span>
+          <span class="type-tag">STUNT JUMP</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-3" data-cat="cache">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Port Gellhorn Freight Yard">
+          <div>
+            <div class="item-title">Port Gellhorn Container Yard &amp; Rail Siding Cache</div>
+            <div class="item-desc">Industrial dock sector with stacked shipping containers, elevated catwalks, and high-value supply stashes.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Port Gellhorn</span>
+          <span class="type-tag">HIDDEN CACHE</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-4" data-cat="easter-egg">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Grassrivers Airboat Outpost">
+          <div>
+            <div class="item-title">Grassrivers Marsh Outpost &amp; Backwater Shacks</div>
+            <div class="item-desc">Wetland channels and elevated wooden docks featuring local folklore details, wildlife hazards, and boat routes.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Grassrivers</span>
+          <span class="type-tag">EASTER EGG</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-5" data-cat="landmark">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Leonida Keys Highway">
+          <div>
+            <div class="item-title">Leonida Keys Coastal Causeway &amp; Lighthouse Point</div>
+            <div class="item-desc">Island chain connected by long bridges with scenic overlooks, fishing piers, and boat launch points.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Leonida Keys</span>
+          <span class="type-tag">LANDMARK</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-6" data-cat="stunt">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Highway Construction Flyover">
+          <div>
+            <div class="item-title">Interstate Construction Flyover &amp; Concrete Launch</div>
+            <div class="item-desc">Unfinished elevated roadway section suited for long-distance air time toward adjacent rooftops and avenues.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Leonida State</span>
+          <span class="type-tag">STUNT JUMP</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-7" data-cat="cache">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Canal Lock Maintenance">
+          <div>
+            <div class="item-title">Canal Lock &amp; Floodgate Service Tunnels</div>
+            <div class="item-desc">Sub-street maintenance walkways and water locks where thorough players check behind industrial barriers.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Vice City</span>
+          <span class="type-tag">HIDDEN CACHE</span>
+        </div>
+      </div>
+
+      <div class="item-row" data-id="col-8" data-cat="easter-egg">
+        <div class="item-left">
+          <input type="checkbox" class="item-check" aria-label="Boardwalk Arcade & Pier">
+          <div>
+            <div class="item-title">Beachfront Pier, Arcade &amp; Sunset Ferris Wheel</div>
+            <div class="item-desc">High-traffic tourist pier packed with mini-games, satirical signage, and late-night neon sightlines.</div>
+          </div>
+        </div>
+        <div class="item-tags">
+          <span class="zone-tag">Vice Beach</span>
+          <span class="type-tag">EASTER EGG</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="empty-msg" id="emptyCollectibles">
+      No collectibles or landmarks match your current filter.
+    </div>
+  </div>
+
+  <footer>
+    <p>Leonida Hub &mdash; Unofficial community game reference. Not affiliated with Rockstar Games. <a href="about.html" style="color:#00f0ff;">About</a> | <a href="privacy-policy.html" style="color:#00f0ff;">Privacy</a></p>
+  </footer>
+
+  <script src="layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const STORAGE_KEY = 'leonida_hub_collectibles_v1';
+      const rows = document.querySelectorAll('#collectibleList .item-row');
+      const catButtons = document.querySelectorAll('#catFilters .cat-btn');
+      const searchInput = document.getElementById('itemSearch');
+      const countBadge = document.getElementById('collectibleCount');
+      const loggedCount = document.getElementById('loggedCount');
+      const loggedPct = document.getElementById('loggedPct');
+      const resetBtn = document.getElementById('resetCollectibles');
+      const emptyMsg = document.getElementById('emptyCollectibles');
+
+      let activeCat = 'all';
+      let savedIds = [];
+
+      try {
+        savedIds = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (!Array.isArray(savedIds)) savedIds = [];
+      } catch (e) {
+        savedIds = [];
+      }
+
+      function saveProgress() {
+        const checkedIds = [];
+        rows.forEach(function (row) {
+          const cb = row.querySelector('.item-check');
+          const id = row.getAttribute('data-id');
+          if (cb && cb.checked) {
+            checkedIds.push(id);
+            row.classList.add('done');
+          } else {
+            row.classList.remove('done');
+          }
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedIds));
+        } catch (e) {}
+
+        const total = rows.length;
+        const done = checkedIds.length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        loggedCount.textContent = done + ' / ' + total;
+        loggedPct.textContent = pct + '%';
+      }
+
+      rows.forEach(function (row) {
+        const id = row.getAttribute('data-id');
+        const cb = row.querySelector('.item-check');
+        if (cb && savedIds.includes(id)) {
+          cb.checked = true;
+        }
+        if (cb) {
+          cb.addEventListener('change', saveProgress);
+        }
+      });
+
+      saveProgress();
+
+      function applyFilters() {
+        const q = searchInput.value.toLowerCase().trim();
+        let shown = 0;
+
+        rows.forEach(function (row) {
+          const matchesCat = activeCat === 'all' || row.getAttribute('data-cat') === activeCat;
+          const matchesText = row.textContent.toLowerCase().includes(q);
+          if (matchesCat && matchesText) {
+            row.style.display = 'flex';
+            shown++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        countBadge.textContent = shown + (shown === 1 ? ' ENTRY' : ' ENTRIES');
+        emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+      }
+
+      catButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          catButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeCat = btn.getAttribute('data-cat');
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      resetBtn.addEventListener('click', function () {
+        rows.forEach(function (row) {
+          const cb = row.querySelector('.item-check');
+          if (cb) cb.checked = false;
+        });
+        saveProgress();
+      });
+    });
+  </script>
+
+</body>
+</html>
