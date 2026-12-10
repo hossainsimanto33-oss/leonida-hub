@@ -3,68 +3,227 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leonida Hub - GTA VI Guides, Checklists & Tools</title>
+  <title>Leonida Hub — GTA VI Interactive Database, Checklist & Stats</title>
+  <meta name="description" content="Community-maintained Grand Theft Auto VI database: 100% completion tracker, vehicle top speeds, weapon stats, cheat codes, and controller deadzone presets.">
   <link rel="stylesheet" href="style.css">
-  <meta name="google-site-verification" content="KCLshAukrXCjKv8Coki1CC2dXJTHiJ078J95ZXUmHng" />
+  <style>
+    .top-bar {
+      max-width: 1050px;
+      margin: 24px auto 10px;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .db-meta {
+      font-size: 0.85rem;
+      color: #8e8ea0;
+      font-family: monospace;
+    }
+    .db-meta span {
+      color: #00f0ff;
+      font-weight: 600;
+    }
+    .quick-search {
+      width: 100%;
+      max-width: 340px;
+      background: #12121a;
+      border: 1px solid #2a2a3a;
+      color: #f1f1f5;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+    .quick-search:focus {
+      outline: none;
+      border-color: #00f0ff;
+    }
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8e8ea0;
+      margin: 26px 0 10px;
+      border-bottom: 1px solid #222230;
+      padding-bottom: 6px;
+    }
+    .db-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .db-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: #f1f1f5;
+      transition: border-color 0.2s, background 0.2s;
+      gap: 16px;
+    }
+    .db-row:hover {
+      border-color: #00f0ff;
+      background: #181824;
+    }
+    .db-row-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .db-row-desc {
+      font-size: 0.88rem;
+      color: #9e9eb2;
+      margin-top: 3px;
+    }
+    .tag {
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1e1e2d;
+      color: #00f0ff;
+      border: 1px solid #2d2d42;
+      white-space: nowrap;
+    }
+    .tag.pink {
+      color: #ff2a85;
+      border-color: rgba(255, 42, 133, 0.35);
+    }
+    .progress-strip {
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .progress-strip strong {
+      color: #00f0ff;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+  </style>
 </head>
 <body>
 
   <header>
     <h1>LEONIDA HUB</h1>
-    <p>Interactive Tools, Checklists & Guides for GTA VI</p>
+    <p>Grand Theft Auto VI Reference Database &amp; Progress Tracker</p>
   </header>
 
   <nav>
-    <a href="index.html">Home</a>
-    <a href="checklist.html">100% Checklist</a>
+    <a href="index.html">Database</a>
+    <a href="checklist.html">100% Tracker</a>
     <a href="vehicles.html">Vehicles</a>
     <a href="weapons.html">Weapons</a>
-    <a href="money-guide.html">Money Guide</a>
+    <a href="money-guide.html">Payouts</a>
     <a href="cheats.html">Cheats</a>
-    <a href="settings.html">Settings</a>
-
+    <a href="settings.html">Presets</a>
   </nav>
 
-  <div class="container">
-    <h2>Welcome to Leonida</h2>
-    <p style="color:#b8b8c7; margin-top:8px;">Everything you need to track your progress, find the fastest rides, and master Vice City.</p>
+  <div class="top-bar">
+    <div class="db-meta">
+      BUILD <span>v1.4</span> &bull; SAVES LOCALLY &bull; NO LOGIN REQUIRED
+    </div>
+    <input type="text" id="dbFilter" class="quick-search" placeholder="Filter tools (e.g. vehicles, cheats, deadzone)...">
+  </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>100% Completion Checklist</h3>
-        <p>Track your story missions, collectibles, and properties. Saves automatically on your device.</p>
-        <a href="checklist.html" class="btn">Open Checklist</a>
-      </div>
+  <div class="container" style="padding-top: 8px;">
 
-      <div class="card">
-        <h3>Fastest Vehicles Tier List</h3>
-        <p>Compare top speeds, handling, and prices for every supercar, bike, and boat in Leonida.</p>
-        <a href="vehicles.html" class="btn">View Tier List</a>
-      </div>
+    <div class="progress-strip">
+      <span style="font-size:0.9rem; color:#c4c4d4;">Local Save Status: <strong id="homeProgressText">Ready (Browser Storage)</strong></span>
+      <a href="checklist.html" style="color:#ff2a85; font-size:0.88rem; font-weight:600; text-decoration:none;">Resume 100% Checklist &rarr;</a>
+    </div>
 
-      <div class="card">
-        <h3>Fast Money Guide</h3>
-        <p>Step-by-step strategies to earn cash fast early in the story without wasting time.</p>
-        <a href="money-guide.html" class="btn">Read Guide</a>
-      </div>
+    <div class="section-label">Interactive Trackers &amp; Lookups</div>
+    <div class="db-list" id="dbDirectory">
 
-      <div class="card">
-        <h3>Cheat Codes & Phone Numbers</h3>
-        <p>Quick mid-game lookup for PS5 & Xbox button combos and secret in-game phone numbers.</p>
-        <a href="cheats.html" class="btn">View Cheats</a>
-      </div>
+      <a href="checklist.html" class="db-row" data-keywords="checklist 100% missions collectibles properties progress tracker">
+        <div>
+          <div class="db-row-title">100% Completion Checklist <span class="tag pink">LOCAL SAVE</span></div>
+          <div class="db-row-desc">Story missions, strangers &amp; freaks, collectibles, and property milestones stored in browser memory.</div>
+        </div>
+        <span class="tag">TRACKER &rarr;</span>
+      </a>
 
-      <div class="card">
-        <h3>Best Controller & FPS Settings</h3>
-        <p>Dial in your aiming deadzones, sensitivity, and performance mode settings.</p>
-        <a href="settings.html" class="btn">Optimize Settings</a>
-      </div>
+      <a href="cheats.html" class="db-row" data-keywords="cheats codes phone numbers ps5 xbox wanted level weapons spawn">
+        <div>
+          <div class="db-row-title">Cheat Codes &amp; In-Game Phone Numbers <span class="tag">PS5 / XBOX</span></div>
+          <div class="db-row-desc">Button combinations and 1-tap dial numbers for wanted level, health/armor, weather, and vehicle spawns.</div>
+        </div>
+        <span class="tag">LOOKUP &rarr;</span>
+      </a>
+
+    </div>
+
+    <div class="section-label">Stats, Tables &amp; Game Reference</div>
+    <div class="db-list" id="dbTables">
+
+      <a href="vehicles.html" class="db-row" data-keywords="vehicles cars bikes boats top speed price handling tier list">
+        <div>
+          <div class="db-row-title">Vehicle Top Speeds &amp; Price Table <span class="tag">SORTABLE</span></div>
+          <div class="db-row-desc">Tested top speeds (MPH), drivetrain class, and dealership prices across sports, muscle, bikes, and boats.</div>
+        </div>
+        <span class="tag">TABLE &rarr;</span>
+      </a>
+
+      <a href="weapons.html" class="db-row" data-keywords="weapons guns rifles smg shotgun loadout attachments damage">
+        <div>
+          <div class="db-row-title">Weapons Tier List &amp; Mission Loadouts <span class="tag">FILTERABLE</span></div>
+          <div class="db-row-desc">Damage tiers, recommended Ammu-Nation attachment builds, and stealth vs. loud heist loadouts.</div>
+        </div>
+        <span class="tag">TABLE &rarr;</span>
+      </a>
+
+      <a href="money-guide.html" class="db-row" data-keywords="money cash payouts heists businesses income early game">
+        <div>
+          <div class="db-row-title">Heist &amp; Business Cash Payouts</div>
+          <div class="db-row-desc">Breakdown of early-story cash routes, property passive income rates, and high-return side jobs.</div>
+        </div>
+        <span class="tag">DATA &rarr;</span>
+      </a>
+
+      <a href="settings.html" class="db-row" data-keywords="settings controller deadzone sensitivity fps performance graphics">
+        <div>
+          <div class="db-row-title">Controller Deadzone &amp; Display Presets</div>
+          <div class="db-row-desc">Recommended aiming acceleration, deadzone values, and 60 FPS performance mode configurations.</div>
+        </div>
+        <span class="tag">PRESETS &rarr;</span>
+      </a>
+
     </div>
   </div>
 
   <footer>
-    <p>Leonida Hub is an unofficial fan utility site. Not affiliated with Rockstar Games.</p>
+    <p>Leonida Hub &mdash; Unofficial community game reference. Not affiliated with Rockstar Games. <a href="about.html" style="color:#00f0ff;">About</a> | <a href="privacy-policy.html" style="color:#00f0ff;">Privacy</a></p>
   </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const searchInput = document.getElementById('dbFilter');
+      const rows = document.querySelectorAll('.db-row');
+
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.toLowerCase().trim();
+        rows.forEach(function (row) {
+          const text = (row.textContent + ' ' + (row.getAttribute('data-keywords') || '')).toLowerCase();
+          row.style.display = text.includes(q) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
 
 </body>
 </html>
