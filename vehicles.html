@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA VI Fastest Vehicles & Top Speed Tier List - Leonida Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 20px 0;
+      border-radius: 8px;
+      border: 1px solid #2a2a38;
+      background-color: #16161f;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .search-box:focus {
+      outline: none;
+      border-color: #00f0ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #16161f;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #2a2a38;
+    }
+    th {
+      background-color: #1f142b;
+      color: #00f0ff;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+    tr:hover { background-color: #1d1d29; }
+    .tier {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    .s-tier { background: #ff2a85; color: #fff; }
+    .a-tier { background: #00f0ff; color: #000; }
+    .b-tier { background: #444455; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LEONIDA HUB</h1>
+    <p>Interactive Tools, Checklists & Guides for GTA VI</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">100% Checklist</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="money-guide.html">Money Guide</a>
+    <a href="cheats.html">Cheats</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+
+  <div class="container">
+    <h2>Fastest Vehicles & Top Speed Tier List</h2>
+    <p style="color:#b8b8c7; margin-top:6px;">Search by vehicle name, class (Supercar, Bike, Boat), or tier.</p>
+
+    <input type="text" id="vehicleSearch" class="search-box" onkeyup="filterVehicles()" placeholder="Search vehicles (e.g., Cheetah, Bike, S-Tier)...">
+
+    <table id="vehicleTable">
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>Vehicle Name</th>
+          <th>Class</th>
+          <th>Top Speed</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tier s-tier">S-Tier</span></td>
+          <td><strong>Grotti Cheetah Classic X</strong></td>
+          <td>Supercar</td>
+          <td>218 MPH</td>
+          <td>$2,450,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier s-tier">S-Tier</span></td>
+          <td><strong>Pegassi Torero XO</strong></td>
+          <td>Hypercar</td>
+          <td>215 MPH</td>
+          <td>$2,890,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier s-tier">S-Tier</span></td>
+          <td><strong>Nagasaki Shotaro GT</strong></td>
+          <td>Motorcycle</td>
+          <td>209 MPH</td>
+          <td>$1,650,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier a-tier">A-Tier</span></td>
+          <td><strong>Bravado Banshee Vice</strong></td>
+          <td>Sports</td>
+          <td>196 MPH</td>
+          <td>$980,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier a-tier">A-Tier</span></td>
+          <td><strong>Imponte Phoenix Turbo</strong></td>
+          <td>Muscle</td>
+          <td>188 MPH</td>
+          <td>$420,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier a-tier">A-Tier</span></td>
+          <td><strong>Shitzu Jetmax 400</strong></td>
+          <td>Speedboat</td>
+          <td>134 MPH</td>
+          <td>$750,000</td>
+        </tr>
+        <tr>
+          <td><span class="tier b-tier">B-Tier</span></td>
+          <td><strong>Vapid Sandking Leonida</strong></td>
+          <td>Off-Road 4x4</td>
+          <td>142 MPH</td>
+          <td>$185,000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>Leonida Hub is an unofficial fan utility site. Not affiliated with Rockstar Games.</p>
+  </footer>
+
+  <script>
+    function filterVehicles() {
+      const input = document.getElementById("vehicleSearch").value.toLowerCase();
+      const rows = document.querySelectorAll("#vehicleTable tbody tr");
+
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+      });
+    }
+  </script>
+
+</body>
+</html>

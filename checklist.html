@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTA VI 100% Completion Checklist - Leonida Hub</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .progress-box {
+      background: #16161f;
+      border: 1px solid #2a2a38;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .progress-bar-bg {
+      background: #2a2a38;
+      border-radius: 8px;
+      height: 22px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #ff2a85, #00f0ff);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .category {
+      margin-top: 25px;
+      background: #16161f;
+      border: 1px solid #2a2a38;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .category h3 {
+      color: #00f0ff;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #2a2a38;
+      padding-bottom: 8px;
+    }
+    .task {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #20202c;
+      cursor: pointer;
+    }
+    .task:last-child { border-bottom: none; }
+    .task input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #ff2a85;
+      margin-right: 12px;
+      cursor: pointer;
+    }
+    .task.done span {
+      text-decoration: line-through;
+      color: #777788;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid #ff2a85;
+      color: #ff2a85;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+    .reset-btn:hover { background: #ff2a85; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LEONIDA HUB</h1>
+    <p>Interactive Tools, Checklists & Guides for GTA VI</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="checklist.html">100% Checklist</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="money-guide.html">Money Guide</a>
+    <a href="cheats.html">Cheats</a>
+    <a href="settings.html">Settings</a>
+  </nav>
+
+  <div class="container">
+    <h2>GTA VI 100% Completion Checklist</h2>
+    <p style="color:#b8b8c7; margin-top:6px;">Your progress saves automatically in this browser.</p>
+
+    <div class="progress-box">
+      <strong id="progress-text">Completion: 0% (0 / 12 Tasks)</strong>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+    </div>
+
+    <div class="category">
+      <h3>1. Story & Heists</h3>
+      <label class="task"><input type="checkbox" id="t1"><span>Complete Prologue & Introduction Missions</span></label>
+      <label class="task"><input type="checkbox" id="t2"><span>Complete All Main Story Missions (Jason & Lucia)</span></label>
+      <label class="task"><input type="checkbox" id="t3"><span>Complete All Major Bank & Jewelry Heists</span></label>
+    </div>
+
+    <div class="category">
+      <h3>2. Strangers & Freaks</h3>
+      <label class="task"><input type="checkbox" id="t4"><span>Complete 15 Vice City Stranger Encounters</span></label>
+      <label class="task"><input type="checkbox" id="t5"><span>Complete Grassrivers & Gator Keys Side Quests</span></label>
+      <label class="task"><input type="checkbox" id="t6"><span>Win All Street & Drag Races</span></label>
+    </div>
+
+    <div class="category">
+      <h3>3. Collectibles & Exploration</h3>
+      <label class="task"><input type="checkbox" id="t7"><span>Find All 50 Leonida Postcards</span></label>
+      <label class="task"><input type="checkbox" id="t8"><span>Complete All 30 Stunt Jumps</span></label>
+      <label class="task"><input type="checkbox" id="t9"><span>Destroy All 25 Hidden Security Jammers</span></label>
+    </div>
+
+    <div class="category">
+      <h3>4. Properties & Hobbies</h3>
+      <label class="task"><input type="checkbox" id="
