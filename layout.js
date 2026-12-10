@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
     { href: 'checklist.html', label: '100% Tracker' },
     { href: 'vehicles.html', label: 'Vehicles' },
     { href: 'weapons.html', label: 'Weapons' },
+    { href: 'radio.html', label: 'Radio' },
     { href: 'money-guide.html', label: 'Payouts' },
     { href: 'cheats.html', label: 'Cheats' },
     { href: 'settings.html', label: 'Presets' }
