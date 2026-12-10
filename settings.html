@@ -9,6 +9,97 @@
     table { width: 100%; border-collapse: collapse; background: #16161f; margin-top: 20px; border-radius: 8px; overflow: hidden; }
     th, td { padding: 14px; text-align: left; border-bottom: 1px solid #2a2a38; }
     th { background: #1f142b; color: #00f0ff; }
+
+    .gear-section {
+      margin-top: 34px;
+    }
+    .gear-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #222230;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .gear-header h3 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8e8ea0;
+      margin: 0;
+    }
+    .disclosure-note {
+      font-size: 0.78rem;
+      color: #7c7c92;
+      font-family: monospace;
+    }
+    .gear-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gear-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 14px 18px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .gear-row:hover {
+      border-color: #2f2f44;
+      background: #171722;
+    }
+    .gear-info {
+      flex: 1;
+      min-width: 220px;
+    }
+    .gear-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: #f1f1f5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gear-cat {
+      font-family: monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #1e1e2d;
+      color: #00f0ff;
+      border: 1px solid #2d2d42;
+    }
+    .gear-spec {
+      font-size: 0.85rem;
+      color: #9e9eb2;
+      margin-top: 4px;
+    }
+    .gear-btn {
+      font-family: monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff2a85;
+      border: 1px solid rgba(255, 42, 133, 0.4);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+    .gear-btn:hover {
+      background: #ff2a85;
+      color: #ffffff;
+    }
+
   </style>
 </head>
 <body>
@@ -69,6 +160,49 @@
         </tr>
       </tbody>
     </table>
+
+    <div class="gear-section">
+      <div class="gear-header">
+        <h3>Recommended Hardware &amp; Accessories</h3>
+        <span class="disclosure-note">AFFILIATE DISCLOSURE: WE MAY EARN A COMMISSION AT NO EXTRA COST TO YOU</span>
+      </div>
+
+      <div class="gear-list">
+
+        <div class="gear-row">
+          <div class="gear-info">
+            <div class="gear-title">DualSense Edge / Pro Wireless Controller <span class="gear-cat">CONTROLLER</span></div>
+            <div class="gear-spec">Adjustable trigger stops and swappable stick modules for zero-drift deadzone tuning.</div>
+          </div>
+          <a href="YOUR_AFFILIATE_LINK_1" target="_blank" rel="nofollow sponsored noopener" class="gear-btn">CHECK PRICE &rarr;</a>
+        </div>
+
+        <div class="gear-row">
+          <div class="gear-info">
+            <div class="gear-title">1TB / 2TB PCIe Gen4 NVMe M.2 SSD (With Heatsink) <span class="gear-cat">STORAGE</span></div>
+            <div class="gear-spec">7,000+ MB/s read speeds for fast map streaming and high-capacity PS5 / PC game installs.</div>
+          </div>
+          <a href="YOUR_AFFILIATE_LINK_2" target="_blank" rel="nofollow sponsored noopener" class="gear-btn">CHECK PRICE &rarr;</a>
+        </div>
+
+        <div class="gear-row">
+          <div class="gear-info">
+            <div class="gear-title">Low-Latency Wireless 3D Audio Gaming Headset <span class="gear-cat">AUDIO</span></div>
+            <div class="gear-spec">2.4GHz lossless wireless dongle for directional gunshot cues and Leonida radio clarity.</div>
+          </div>
+          <a href="YOUR_AFFILIATE_LINK_3" target="_blank" rel="nofollow sponsored noopener" class="gear-btn">CHECK PRICE &rarr;</a>
+        </div>
+
+        <div class="gear-row">
+          <div class="gear-info">
+            <div class="gear-title">27" 1440p 144Hz+ HDMI 2.1 Gaming Monitor <span class="gear-cat">DISPLAY</span></div>
+            <div class="gear-spec">Supports VRR and 60/120Hz performance modes with low input lag for driving and gunfights.</div>
+          </div>
+          <a href="YOUR_AFFILIATE_LINK_4" target="_blank" rel="nofollow sponsored noopener" class="gear-btn">CHECK PRICE &rarr;</a>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <footer>
