@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const navItems = [
     { href: 'index.html', label: 'Database' },
     { href: 'checklist.html', label: '100% Tracker' },
+    { href: 'collectibles.html', label: 'Collectibles' },
     { href: 'vehicles.html', label: 'Vehicles' },
     { href: 'weapons.html', label: 'Weapons' },
     { href: 'radio.html', label: 'Radio' },
