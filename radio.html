@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonida Radio Stations &amp; Soundtrack Database — GTA VI | Leonida Hub</title>
+  <meta name="description" content="Searchable Grand Theft Auto VI radio stations, genres, hosts, and tracklist reference for Leonida and Vice City.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .genre-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .genre-btn {
+      background: #13131c;
+      border: 1px solid #28283a;
+      color: #d4d4e2;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .genre-btn:hover, .genre-btn.active {
+      background: rgba(255, 42, 133, 0.18);
+      border-color: #ff2a85;
+      color: #00f0ff;
+    }
+    .radio-search {
+      width: 100%;
+      max-width: 310px;
+      background: #12121a;
+      border: 1px solid #2a2a3a;
+      color: #f1f1f5;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .radio-search:focus {
+      outline: none;
+      border-color: #00f0ff;
+    }
+    .station-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .station-card {
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      padding: 16px 20px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .station-card:hover {
+      border-color: #00f0ff;
+      background: #171722;
+    }
+    .station-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .station-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f1f1f5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .freq-badge {
+      font-family: monospace;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1e1e2d;
+      color: #00f0ff;
+      border: 1px solid #2d2d42;
+    }
+    .genre-badge {
+      font-family: monospace;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 42, 133, 0.14);
+      color: #ff2a85;
+      border: 1px solid rgba(255, 42, 133, 0.35);
+    }
+    .station-meta {
+      font-size: 0.85rem;
+      color: #8e8ea0;
+      margin-bottom: 10px;
+    }
+    .track-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid #222230;
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 6px 18px;
+    }
+    .track-list li {
+      font-size: 0.88rem;
+      color: #c4c4d4;
+    }
+    .track-list li span {
+      color: #7c7c92;
+    }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 28px;
+      background: #13131c;
+      border: 1px solid #232332;
+      border-radius: 8px;
+      color: #8e8ea0;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LEONIDA HUB</h1>
+    <p>Grand Theft Auto VI Reference Database &amp; Progress Tracker</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Database</a>
+    <a href="checklist.html">100% Tracker</a>
+    <a href="vehicles.html">Vehicles</a>
+    <a href="weapons.html">Weapons</a>
+    <a href="radio.html">Radio</a>
+    <a href="money-guide.html">Payouts</a>
+    <a href="cheats.html">Cheats</a>
+    <a href="settings.html">Presets</a>
+  </nav>
+
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px;">
+      <h2>Leonida Radio Stations &amp; Tracklist</h2>
+      <span style="font-family:monospace; font-size:0.82rem; color:#8e8ea0;" id="stationCount">8 STATIONS LISTED</span>
+    </div>
+    <p style="color:#9e9eb2; margin-top:4px; font-size:0.92rem;">Filter by genre or search by station name, song title, or artist.</p>
+
+    <div class="controls-row">
+      <div class="genre-bar" id="genreFilters">
+        <button type="button" class="genre-btn active" data-genre="all">All</button>
+        <button type="button" class="genre-btn" data-genre="pop">Pop / 80s</button>
+        <button type="button" class="genre-btn" data-genre="hiphop">Hip-Hop / Bass</button>
+        <button type="button" class="genre-btn" data-genre="latin">Latin / Reggaeton</button>
+        <button type="button" class="genre-btn" data-genre="rock">Rock / Alt</button>
+        <button type="button" class="genre-btn" data-genre="electronic">Electronic / Club</button>
+        <button type="button" class="genre-btn" data-genre="talk">Talk Radio</button>
+      </div>
+      <input type="text" id="radioSearch" class="radio-search" placeholder="Search song, artist, or station...">
+    </div>
+
+    <div class="station-grid" id="stationGrid">
+
+      <div class="station-card" data-genre="pop">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">98.3 FM</span> Flashback Vice</div>
+          <span class="genre-badge">80s Synth &amp; Pop</span>
+        </div>
+        <div class="station-meta">Signal: Statewide &bull; Format: Classic Vice City Synthpop &amp; New Wave</div>
+        <ul class="track-list">
+          <li><strong>Love Is a Long Road</strong> <span>&mdash; Tom Petty</span></li>
+          <li><strong>Self Control</strong> <span>&mdash; Laura Branigan</span></li>
+          <li><strong>Out of Touch</strong> <span>&mdash; Hall &amp; Oates</span></li>
+          <li><strong>Crockett's Theme</strong> <span>&mdash; Jan Hammer</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="hiphop">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">103.5 FM</span> 305 Bounce</div>
+          <span class="genre-badge">Southern Hip-Hop / Miami Bass</span>
+        </div>
+        <div class="station-meta">Signal: Vice City &amp; Port Gellhorn &bull; Format: Heavy 808s, Freestyle &amp; Street Anthems</div>
+        <ul class="track-list">
+          <li><strong>Still Tippin'</strong> <span>&mdash; Mike Jones ft. Slim Thug</span></li>
+          <li><strong>Knuck If You Buck</strong> <span>&mdash; Crime Mob</span></li>
+          <li><strong>Born in the 305</strong> <span>&mdash; Pitbull</span></li>
+          <li><strong>Int'l Players Anthem</strong> <span>&mdash; UGK ft. OutKast</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="latin">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">106.7 FM</span> Radio Espantoso</div>
+          <span class="genre-badge">Latin / Salsa / Reggaeton</span>
+        </div>
+        <div class="station-meta">Signal: Statewide &bull; Format: Vice City Classic Latin, Dembow &amp; Urbano</div>
+        <ul class="track-list">
+          <li><strong>La Vida Es Un Carnaval</strong> <span>&mdash; Celia Cruz</span></li>
+          <li><strong>Gasolina</strong> <span>&mdash; Daddy Yankee</span></li>
+          <li><strong>Yo Perreo Sola</strong> <span>&mdash; Bad Bunny</span></li>
+          <li><strong>Aguanile</strong> <span>&mdash; Willie Col&oacute;n &amp; H&eacute;ctor Lavoe</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="rock">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">94.9 FM</span> V-Rock Leonida</div>
+          <span class="genre-badge">Hard Rock &amp; Classic Metal</span>
+        </div>
+        <div class="station-meta">Signal: Statewide &bull; Format: High-Tempo Driving Rock &amp; Guitar Classics</div>
+        <ul class="track-list">
+          <li><strong>I Wanna Rock</strong> <span>&mdash; Twisted Sister</span></li>
+          <li><strong>Bark at the Moon</strong> <span>&mdash; Ozzy Osbourne</span></li>
+          <li><strong>Kickstart My Heart</strong> <span>&mdash; M&ouml;tley Cr&uuml;e</span></li>
+          <li><strong>Ace of Spades</strong> <span>&mdash; Mot&ouml;rhead</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="electronic">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">101.1 FM</span> Ocean Drive Afterhours</div>
+          <span class="genre-badge">House / Techno / Club</span>
+        </div>
+        <div class="station-meta">Signal: Vice Beach &amp; Downtown &bull; Format: Late-Night Club Mixes &amp; Deep House</div>
+        <ul class="track-list">
+          <li><strong>Music Sounds Better With You</strong> <span>&mdash; Stardust</span></li>
+          <li><strong>Midnight City</strong> <span>&mdash; M83</span></li>
+          <li><strong>Lady (Hear Me Tonight)</strong> <span>&mdash; Modjo</span></li>
+          <li><strong>Opus</strong> <span>&mdash; Eric Prydz</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="rock">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">89.5 FM</span> Grassrivers FM</div>
+          <span class="genre-badge">Southern Rock &amp; Outlaw Country</span>
+        </div>
+        <div class="station-meta">Signal: Leonida Keys &amp; Grassrivers &bull; Format: Swamp Rock, Acoustic &amp; Highway Country</div>
+        <ul class="track-list">
+          <li><strong>Free Bird</strong> <span>&mdash; Lynyrd Skynyrd</span></li>
+          <li><strong>East Bound and Down</strong> <span>&mdash; Jerry Reed</span></li>
+          <li><strong>All My Ex's Live in Texas</strong> <span>&mdash; George Strait</span></li>
+          <li><strong>Copperhead Road</strong> <span>&mdash; Steve Earle</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="pop">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">96.1 FM</span> Fever 105</div>
+          <span class="genre-badge">Disco, Funk &amp; R&amp;B</span>
+        </div>
+        <div class="station-meta">Signal: Statewide &bull; Format: Groove, Classic Soul &amp; Sunset Cruising</div>
+        <ul class="track-list">
+          <li><strong>Automatic</strong> <span>&mdash; The Pointer Sisters</span></li>
+          <li><strong>And the Beat Goes On</strong> <span>&mdash; The Whispers</span></li>
+          <li><strong>Get Down Saturday Night</strong> <span>&mdash; Oliver Cheatham</span></li>
+          <li><strong>All Night Long</strong> <span>&mdash; Lionel Richie</span></li>
+        </ul>
+      </div>
+
+      <div class="station-card" data-genre="talk">
+        <div class="station-top">
+          <div class="station-title"><span class="freq-badge">AM 790</span> VCPR &mdash; Vice City Public Radio</div>
+          <span class="genre-badge">Talk &amp; Satire</span>
+        </div>
+        <div class="station-meta">Signal: Statewide &bull; Format: Call-In Debates, Conspiracy Shows &amp; Local News</div>
+        <ul class="track-list">
+          <li><strong>Pressing Issues</strong> <span>&mdash; Live Call-In Debate</span></li>
+          <li><strong>Leonida Swamp Watch</strong> <span>&mdash; Wildlife &amp; Cryptid Report</span></li>
+          <li><strong>Vice Market Hourly</strong> <span>&mdash; Financial &amp; Real Estate Desk</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      No matching stations or tracks found. Try clearing the search filter.
+    </div>
+  </div>
+
+  <footer>
+    <p>Leonida Hub &mdash; Unofficial community game reference. Not affiliated with Rockstar Games. <a href="about.html" style="color:#00f0ff;">About</a> | <a href="privacy-policy.html" style="color:#00f0ff;">Privacy</a></p>
+  </footer>
+
+  <script src="layout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const genreButtons = document.querySelectorAll('#genreFilters .genre-btn');
+      const searchInput = document.getElementById('radioSearch');
+      const cards = document.querySelectorAll('.station-card');
+      const countLabel = document.getElementById('stationCount');
+      const emptyState = document.getElementById('emptyState');
+
+      let activeGenre = 'all';
+
+      function filterStations() {
+        const query = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const matchesGenre = activeGenre === 'all' || card.getAttribute('data-genre') === activeGenre;
+          const matchesText = card.textContent.toLowerCase().includes(query);
+
+          if (matchesGenre && matchesText) {
+            card.style.display = 'block';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        countLabel.textContent = visibleCount + (visibleCount === 1 ? ' STATION LISTED' : ' STATIONS LISTED');
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      genreButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          genreButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeGenre = btn.getAttribute('data-genre');
+          filterStations();
+        });
+      });
+
+      searchInput.addEventListener('input', filterStations);
+    });
+  </script>
+
+</body>
+</html>
